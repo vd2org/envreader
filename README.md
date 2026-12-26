@@ -16,6 +16,8 @@ Python 3.7 and above. There's no additional dependencies.
 
 `pip install envreader`
 
+On Python 3.7, pip can install the wheel. Use uv 0.14 to build or install from source on that interpreter.
+
 ### Simple usage
 
 ```python
@@ -124,5 +126,16 @@ except EnvMissingError as e:
     sys.exit(-1)
 # Missing required env var SOME_VAR
 ```
+
+### Development
+
+Run the test suite and build the distributions with uv.
+
+```sh
+uv run --locked python -m pytest
+uv build
+```
+
+To prepare a patch release, run `uv run --locked --group release bump2version patch` from a clean checkout. This updates the package version and lockfile, commits the change, and creates a `v` tag. Pushing the tag triggers the PyPI publish workflow.
 
 #### Enjoy!

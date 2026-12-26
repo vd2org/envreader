@@ -7,30 +7,33 @@ on:
 
 jobs:
 
-
   publish:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v2
+      - name: "Set up Python 3.15"
+        uses: actions/setup-python@v5
         with:
-          python-version: 3.11
+          python-version: "3.15"
 
-      - name: Install dependencies
+      - name: "Set up uv"
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          enable-cache: false
+
+      - name: "Build"
         run: |
-          python3 -m pip install --upgrade pip
-          pip3 install -r requirements-package.txt
+          uv sync --locked --no-install-project --python 3.15
+          uv build --python 3.15
 
-      - name: Build
-        run: |
-          python3 setup.py sdist bdist_wheel
-
-      - name: Publish
+      - name: "Publish pypi"
         env:
-          PYPI_USERNAME: ${{ secrets.PYPI_USERNAME }}
-          PYPI_PASSWORD: ${{ secrets.PYPI_PASSWORD }}
+          UV_PUBLISH_TOKEN: ${{ secrets.PYPI_TOKEN }}
+        run: uv publish
+
+      - name: "Create release"
         run: |
-          python3 -m twine upload -u $PYPI_USERNAME -p $PYPI_PASSWORD dist/*
+          uv run --no-sync python .github/scripts/create_release.py ${{ secrets.GITHUB_TOKEN }} ${{ github.repository }} ${{ github.ref_name }} README.md
