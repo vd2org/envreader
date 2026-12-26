@@ -4,8 +4,8 @@ version = "1.0.0"
 description = "Environment variables parser with types!"
 readme = "README.md"
 requires-python = ">=3.10,<4.0"
-license = "MIT"
-license-files = ["LICENSE"]
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
 authors = [{ name = "Vd", email = "vd@vd2.org" }]
 dependencies = []
 classifiers = [

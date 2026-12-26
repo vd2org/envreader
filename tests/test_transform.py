@@ -1,7 +1,6 @@
-# Copyright (C) 2020-2024 by Vd.
+# Copyright (C) 2020-2026 by Vd.
 # This file is part of EnvReader, the modern environment variables processor.
-# EnvReader is released under the MIT License (see LICENSE).
-
+# EnvReader is released under the MIT License (see LICENSE-MIT) or Apache 2.0 (see LICENSE-APACHE) at your option.
 
 import os
 from typing import Tuple
