@@ -10,13 +10,11 @@ Just make a class with typed fields and... that’s it.
 
 ### Requirements
 
-Python 3.7 and above. There's no additional dependencies.
+Python 3.10 and above. There's no additional dependencies.
 
 ### Installation
 
 `pip install envreader`
-
-On Python 3.7, pip can install the wheel. Use uv 0.14 to build or install from source on that interpreter.
 
 ### Simple usage
 
